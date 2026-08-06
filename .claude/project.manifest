@@ -1,0 +1,77 @@
+# Per-project manifest (example) — consumed by the render script (update-ai.sh) to fill
+# {{TOKENS}} in the *.template files (CLAUDE.md.template, AGENTS.md.template,
+# .github/copilot-instructions.md.template). KEY=VALUE, shell-sourceable.
+#
+# This is a SCAFFOLD with placeholder values — `update-ai.sh` writes it (or prompts you
+# interactively) when no project.manifest exists, then renders the templates ONCE. The
+# rendered files and this manifest are project-owned and committed; edit and re-run.
+# Leaving REPLACE-ME values in place is a sign the manifest was never filled in.
+
+# --- identity -------------------------------------------------------------------
+PROJECT_NAME="REPLACE-ME"                   # repo / crate / package name
+ORG="REPLACE-ME"                            # organisation folder
+SUITE="REPLACE-ME"                          # suite folder
+DESCRIPTION="REPLACE-ME — one-line description of this repo."
+LICENSE="LicenseRef-Proprietary"
+BRAND_COLOUR=""                             # brand accent hex for web/cloud sites, e.g. #41b0f6 (from weblib SUITE_PROJECTS); leave empty for non-web repos
+
+# --- type & stack ---------------------------------------------------------------
+# REPO_TYPE one of:
+#   rustlib | cli | lambda | tui | infra | db | web-app | cloud-app | weblib
+#   | cloudlib | ide-plugin | macos-desktop-app | windows-desktop-app
+#   | linux-desktop-app | general
+#   (`general` = a resource repo — artwork, brand assets, org profiles — with no
+#    build tooling and no stack-specific standards: baseline rules only.)
+REPO_TYPE="REPLACE-ME"
+PRIMARY_LANG="REPLACE-ME"                    # "Rust" | "TypeScript" | "Swift" | "SQL" | "None"
+STACK_SUMMARY="REPLACE-ME"                  # e.g. "Rust, tokio, sqlx, thiserror"; for macos-desktop-app "Swift 6, SwiftUI, SPM"; for general "Resource files only, no build tooling"
+DEPLOY_TARGET="REPLACE-ME"                  # e.g. "AWS Lambda (arm64)", "static site (Amplify+CloudFront)", "authenticated web app", "VSCode Marketplace", "library crate", "native macOS app (Developer ID notarized)", "none"
+
+# --- rust knobs -----------------------------------------------------------------
+RUST_TOOLCHAIN="stable"
+RUST_EDITION="2021"
+
+# --- web knobs ------------------------------------------------------------------
+NODE_VERSION="22.11.0"                       # pick + confirm (Q4.2) — repos are unpinned today
+BUN_VERSION="1.1.38"                         # pick + confirm (Q4.2)
+LOCALES="en-GB, ga, es, fr, de, pt-BR"       # shared with macos-desktop-app String Catalogs
+DEFAULT_LOCALE="en-GB"
+
+# --- swift / macOS knobs (macos-desktop-app) ------------------------------------
+SWIFT_TOOLS_VERSION="6.0"                     # Package.swift swift-tools-version
+MACOS_DEPLOYMENT_TARGET="14.0"               # min macOS floor — confirm (Q7.3)
+
+# --- derived tokens (the render script COMPUTES these from REPO_TYPE) ------------
+# RULE_IMPORTS: newline-joined "@.claude/rules/<file>" lines. Always include the
+# baseline; add the type-specific rules:
+#
+#   baseline (all types):
+#     @.claude/rules/00-global.md
+#     @.claude/rules/40-testing.md
+#     @.claude/rules/50-security.md
+#     @.claude/rules/60-git-workflow.md
+#
+#   + rustlib | cli | tui:    @.claude/rules/10-rust.md
+#   + lambda:                 @.claude/rules/10-rust.md, @.claude/rules/11-rust-lambda.md
+#   + infra:                  @.claude/rules/10-rust.md, @.claude/rules/12-infra.md
+#   + db:                     @.claude/rules/31-db.md
+#   + web-app | weblib:       @.claude/rules/20-web-nuxt.md, @.claude/rules/21-accessibility.md, @.claude/rules/22-i18n.md
+#   + cloud-app | cloudlib:   @.claude/rules/20-web-nuxt.md, @.claude/rules/21-accessibility.md, @.claude/rules/22-i18n.md, @.claude/rules/23-cloud-app.md
+#   + ide-plugin:             @.claude/rules/30-typescript-plugins.md
+#   + macos-desktop-app:      @.claude/rules/24-macos-desktop-app.md
+#   + windows-desktop-app:    @.claude/rules/25-windows-desktop-app.md
+#   + linux-desktop-app:      @.claude/rules/26-linux-desktop-app.md
+#       (native desktop apps; the 24/25/26 rules restate the a11y/i18n mechanisms and
+#        point at 21-accessibility.md / 22-i18n.md for the shared bar — no web tooling
+#        imported. macOS is Swift; Windows/Linux are Rust.)
+#   + general:                — (baseline only; resource repos add no stack rules)
+#
+# COMMANDS_HINT: a short markdown bullet list of the repo's common commands, e.g.
+#   - Build: `cargo build`   ·   Test: `cargo test`   ·   Lint: `cargo clippy`
+# (rust) or `bun run dev` / `bun run build` / `bun run test` (web / cloud-app) or
+# `swift build` / `swift test` / `swiftlint` / `xcodebuild …` (macos-desktop-app);
+# Windows/Linux desktop apps are Rust — `cargo build` / `cargo test` / `cargo clippy`.
+#
+# REPO_NOTES: the {{REPO_NOTES}} block in CLAUDE.md/AGENTS.md. Not a manifest field —
+# it defaults to an editable placeholder, or is written by Claude at render time when
+# $ANTHROPIC_API_KEY is set. Edit the rendered files directly to refine it.
