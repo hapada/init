@@ -2,13 +2,13 @@
 
 Public bootstrap for the **SplendidCube** development environment. This repo
 exists so the install one-liner needs no authentication to fetch — it then
-authenticates and pulls the private [`setup`](https://github.com/splendid-cube/setup)
+authenticates and pulls the private [`setup`](https://github.com/splendidcube/setup)
 repo, which holds the `dev-env` CLI and the project manifest.
 
 ## Usage
 
 ```sh
-bash <(curl -fsSL https://raw.githubusercontent.com/splendid-cube/init/main/init.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/splendidcube/init/main/init.sh)
 ```
 
 Optional target directory (else `$SPLENDIDCUBE_PROJECTS_DIR` or `~/Projects`):
@@ -45,4 +45,4 @@ first run. So init:
    then builds out the whole workspace from `projects.yaml`.
 
 Everything after step 5 (and every later re-sync) is the `dev-env` CLI — see the
-[`setup`](https://github.com/splendid-cube/setup) repo.
+[`setup`](https://github.com/splendidcube/setup) repo.

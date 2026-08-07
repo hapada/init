@@ -2,7 +2,7 @@
 #
 # init.sh — public bootstrap for the SplendidCube development environment.
 #
-# This is the only file you curl. It is hosted in the PUBLIC `splendid-cube/init`
+# This is the only file you curl. It is hosted in the PUBLIC `splendidcube/init`
 # repo so it needs no auth to fetch; it then authenticates and pulls the PRIVATE
 # `setup` repo, which holds the dev-env Rust CLI and the project manifest.
 #
@@ -22,14 +22,14 @@
 # extensions and shell steps — installing them idempotently on that first run.
 #
 # Fresh machine:
-#   bash <(curl -fsSL https://raw.githubusercontent.com/splendid-cube/init/main/init.sh) [ROOT_DIR]
+#   bash <(curl -fsSL https://raw.githubusercontent.com/splendidcube/init/main/init.sh) [ROOT_DIR]
 #
 # Non-interactive (CI): export GH_TOKEN=… first; pass ROOT_DIR as needed.
 # Root precedence: arg > $SPLENDIDCUBE_PROJECTS_DIR > ~/Projects
 #
 set -euo pipefail
 
-SETUP_OWNER="splendid-cube"
+SETUP_OWNER="splendidcube"
 SETUP_REPO="setup"
 DEFAULT_ROOT="$HOME/Projects"
 # Only what's needed to fetch + build dev-env; the rest of dependencies.yaml is
