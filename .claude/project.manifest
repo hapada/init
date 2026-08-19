@@ -13,12 +13,12 @@ ORG="REPLACE-ME"                            # organisation folder
 SUITE="REPLACE-ME"                          # suite folder
 DESCRIPTION="REPLACE-ME — one-line description of this repo."
 LICENSE="LicenseRef-Proprietary"
-BRAND_COLOUR=""                             # brand accent hex for web/cloud sites, e.g. #41b0f6 (from weblib SUITE_PROJECTS); leave empty for non-web repos
+BRAND_COLOUR=""                             # brand accent hex for web/cloud sites, e.g. #41b0f6 (from web-core SUITE_PROJECTS); leave empty for non-web repos
 
 # --- type & stack ---------------------------------------------------------------
 # REPO_TYPE one of:
-#   rustlib | cli | lambda | tui | infra | db | web-app | cloud-app | weblib
-#   | cloudlib | ide-plugin | macos-desktop-app | windows-desktop-app
+#   rustlib | cli | lambda | tui | infra | db | web-app | cloud-app | web-core
+#   | cloud-core | ide-plugin | macos-desktop-app | windows-desktop-app
 #   | linux-desktop-app | general
 #   (`general` = a resource repo — artwork, brand assets, org profiles — with no
 #    build tooling and no stack-specific standards: baseline rules only.)
@@ -55,8 +55,8 @@ MACOS_DEPLOYMENT_TARGET="14.0"               # min macOS floor — confirm (Q7.3
 #   + lambda:                 @.claude/rules/10-rust.md, @.claude/rules/11-rust-lambda.md
 #   + infra:                  @.claude/rules/10-rust.md, @.claude/rules/12-infra.md
 #   + db:                     @.claude/rules/31-db.md
-#   + web-app | weblib:       @.claude/rules/20-web-nuxt.md, @.claude/rules/21-accessibility.md, @.claude/rules/22-i18n.md
-#   + cloud-app | cloudlib:   @.claude/rules/20-web-nuxt.md, @.claude/rules/21-accessibility.md, @.claude/rules/22-i18n.md, @.claude/rules/23-cloud-app.md
+#   + web-app | web-core:       @.claude/rules/20-web-nuxt.md, @.claude/rules/21-accessibility.md, @.claude/rules/22-i18n.md
+#   + cloud-app | cloud-core:   @.claude/rules/20-web-nuxt.md, @.claude/rules/21-accessibility.md, @.claude/rules/22-i18n.md, @.claude/rules/23-cloud-app.md
 #   + ide-plugin:             @.claude/rules/30-typescript-plugins.md
 #   + macos-desktop-app:      @.claude/rules/24-macos-desktop-app.md
 #   + windows-desktop-app:    @.claude/rules/25-windows-desktop-app.md
