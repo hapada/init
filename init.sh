@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
-# init.sh — public bootstrap for the SplendidCube development environment.
+# init.sh — public bootstrap for the HaPaDa development environment.
 #
-# This is the only file you curl. It is hosted in the PUBLIC `splendidcube/init`
+# This is the only file you curl. It is hosted in the PUBLIC `hapada/init`
 # repo so it needs no auth to fetch; it then authenticates and pulls the PRIVATE
 # `setup` repo, which holds the dev-env Rust CLI and the project manifest.
 #
@@ -22,14 +22,14 @@
 # extensions and shell steps — installing them idempotently on that first run.
 #
 # Fresh machine:
-#   bash <(curl -fsSL https://raw.githubusercontent.com/splendidcube/init/main/init.sh) [ROOT_DIR]
+#   bash <(curl -fsSL https://raw.githubusercontent.com/hapada/init/main/init.sh) [ROOT_DIR]
 #
 # Non-interactive (CI): export GH_TOKEN=… first; pass ROOT_DIR as needed.
-# Root precedence: arg > $SPLENDIDCUBE_PROJECTS_DIR > ~/Projects
+# Root precedence: arg > $HAPADA_PROJECTS_DIR > ~/Projects
 #
 set -euo pipefail
 
-SETUP_OWNER="splendidcube"
+SETUP_OWNER="hapada"
 SETUP_REPO="setup"
 DEFAULT_ROOT="$HOME/Projects"
 # Only what's needed to fetch + build dev-env; the rest of dependencies.yaml is
@@ -47,10 +47,10 @@ warn() { printf '%s ! %s %s\n' "$(_c '1;33')" "$(_c 0)" "$*" >&2; }
 die()  { printf '%s ✗ %s %s\n' "$(_c '1;31')" "$(_c 0)" "$*" >&2; exit 1; }
 
 # --- workspace root ----------------------------------------------------------
-ROOT="${1:-${SPLENDIDCUBE_PROJECTS_DIR:-$DEFAULT_ROOT}}"
+ROOT="${1:-${HAPADA_PROJECTS_DIR:-$DEFAULT_ROOT}}"
 mkdir -p "$ROOT"
 ROOT="$(cd "$ROOT" && pwd)"
-export SPLENDIDCUBE_PROJECTS_DIR="$ROOT"
+export HAPADA_PROJECTS_DIR="$ROOT"
 log "workspace root: $ROOT"
 
 # --- 1. Homebrew -------------------------------------------------------------

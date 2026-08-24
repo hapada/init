@@ -1,20 +1,20 @@
 # init
 
-Public bootstrap for the **SplendidCube** development environment. This repo
+Public bootstrap for the **HaPaDa** development environment. This repo
 exists so the install one-liner needs no authentication to fetch — it then
-authenticates and pulls the private [`setup`](https://github.com/splendidcube/setup)
+authenticates and pulls the private [`setup`](https://github.com/hapada/setup)
 repo, which holds the `dev-env` CLI and the project manifest.
 
 ## Usage
 
 ```sh
-bash <(curl -fsSL https://raw.githubusercontent.com/splendidcube/init/main/init.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/hapada/init/main/init.sh)
 ```
 
-Optional target directory (else `$SPLENDIDCUBE_PROJECTS_DIR` or `~/Projects`):
+Optional target directory (else `$HAPADA_PROJECTS_DIR` or `~/Projects`):
 
 ```sh
-bash <(curl -fsSL .../init.sh) ~/Code/splendidcube
+bash <(curl -fsSL .../init.sh) ~/Code/hapada
 ```
 
 Non-interactive / CI — provide a token first (no browser login):
@@ -45,4 +45,4 @@ first run. So init:
    then builds out the whole workspace from `projects.yaml`.
 
 Everything after step 5 (and every later re-sync) is the `dev-env` CLI — see the
-[`setup`](https://github.com/splendidcube/setup) repo.
+[`setup`](https://github.com/hapada/setup) repo.
