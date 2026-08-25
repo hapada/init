@@ -9,8 +9,8 @@
 
 # --- identity -------------------------------------------------------------------
 PROJECT_NAME="REPLACE-ME"                   # repo / crate / package name
-ORG="REPLACE-ME"                            # organisation folder
-SUITE="REPLACE-ME"                          # suite folder
+BRAND=""                                     # brand key from setup/products.yaml; empty for workspace tooling
+PRODUCT=""                                   # product key within the brand; empty for supporting repos
 DESCRIPTION="REPLACE-ME — one-line description of this repo."
 LICENSE="LicenseRef-Proprietary"
 BRAND_COLOUR=""                             # brand accent hex for web/cloud sites, e.g. #41b0f6 (from web-core SUITE_PROJECTS); leave empty for non-web repos
