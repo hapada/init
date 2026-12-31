@@ -1,11 +1,11 @@
 # init
 
-Bootstraps a HaPaDa development machine.
+Bootstraps a Hapada development machine.
 
 ## Requirements
 
 - macOS
-- Access to the HaPaDa GitHub organisation
+- Access to the Hapada GitHub organisation
 
 ## Getting started
 
@@ -15,7 +15,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/hapada/init/main/init.sh)
 
 ## Licence
 
-Copyright © HaPaDa. All rights reserved.
+Copyright © Hapada. All rights reserved.
 
 This is proprietary software (`LicenseRef-Proprietary`). No licence is granted to use,
-copy, modify, or distribute it outside HaPaDa.
+copy, modify, or distribute it outside Hapada.

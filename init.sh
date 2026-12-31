@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
-# init.sh — public bootstrap for the HaPaDa development environment.
+# init.sh — public bootstrap for the Hapada development environment.
 #
-# This is the only file you curl. It is hosted in the PUBLIC `hapada/init`
+# This is the only file you curl. It is hosted in the PUBLIC `Hapada/init`
 # repo so it needs no auth to fetch; it then authenticates and pulls the PRIVATE
 # `setup` repo, which holds the dev-env Rust CLI and the project manifest.
 #
@@ -25,7 +25,7 @@
 #   bash <(curl -fsSL https://raw.githubusercontent.com/hapada/init/main/init.sh) [ROOT_DIR]
 #
 # Non-interactive (CI): export GH_TOKEN=… first; pass ROOT_DIR as needed.
-# Root precedence: arg > $HAPADA_PROJECTS_DIR > ~/Projects
+# Root precedence: arg > $HAPADA_PROJECT_ROOT > ~/Projects
 #
 set -euo pipefail
 
@@ -47,10 +47,10 @@ warn() { printf '%s ! %s %s\n' "$(_c '1;33')" "$(_c 0)" "$*" >&2; }
 die()  { printf '%s ✗ %s %s\n' "$(_c '1;31')" "$(_c 0)" "$*" >&2; exit 1; }
 
 # --- workspace root ----------------------------------------------------------
-ROOT="${1:-${HAPADA_PROJECTS_DIR:-$DEFAULT_ROOT}}"
+ROOT="${1:-${HAPADA_PROJECT_ROOT:-$DEFAULT_ROOT}}"
 mkdir -p "$ROOT"
 ROOT="$(cd "$ROOT" && pwd)"
-export HAPADA_PROJECTS_DIR="$ROOT"
+export HAPADA_PROJECT_ROOT="$ROOT"
 log "workspace root: $ROOT"
 
 # --- 1. Homebrew -------------------------------------------------------------
@@ -97,7 +97,7 @@ git_authed() {
 }
 
 # --- 4. clone / update the private setup repo --------------------------------
-SETUP_DIR="$ROOT/$SETUP_REPO"
+SETUP_DIR="$ROOT/Hapada/$SETUP_REPO"
 SETUP_URL="https://github.com/$SETUP_OWNER/$SETUP_REPO.git"
 if [ -d "$SETUP_DIR/.git" ]; then
   log "updating ${SETUP_REPO}…"
